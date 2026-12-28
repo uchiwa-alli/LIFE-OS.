@@ -1,5 +1,5 @@
 /* LIFE OS offline cache. Bump CACHE_NAME whenever app assets change. */
-const CACHE_NAME = 'life-os-static-v3';
+const CACHE_NAME = 'life-os-premium-v1';
 const APP_SHELL = ['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await cache.addAll(APP_SHELL);await self.skipWaiting()})());
