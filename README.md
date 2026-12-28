@@ -1,4 +1,4 @@
-# LIFE OS PWA — version 0.2
+# LIFE OS PWA — version 0.2.1
 
 PWA mobile-first, installable sur Android et utilisable hors connexion après une première ouverture en ligne réussie.
 
@@ -27,3 +27,7 @@ PWA mobile-first, installable sur Android et utilisable hors connexion après un
 Le premier chargement doit être effectué avec Internet. Après cela, les fichiers de l'application sont mis en cache et l'interface ainsi que les données locales restent accessibles hors connexion. Les données sont conservées dans le stockage du navigateur sur cet appareil ; exporter régulièrement une sauvegarde JSON. Ne pas effacer les données du site si tu veux les garder.
 
 LIFE CIRCLE n'est pas encore connecté à un serveur : création de comptes e-mail, pseudo unique en ligne, invitations, synchronisation entre amis, défis coopératifs/compétitifs et confidentialité partagée seront ajoutés avec un backend sécurisé.
+
+
+## Correctif 0.2.1
+Cette version répare les anciennes données locales mal formées avant le rendu et affiche un écran de récupération plutôt qu’un écran vide si une erreur JavaScript survient. Le cache du service worker est passé en v3 pour forcer le renouvellement des ressources.
