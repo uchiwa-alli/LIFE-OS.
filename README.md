@@ -1,37 +1,29 @@
-# LIFE OS PWA
+# LIFE OS PWA — version 0.2
 
-Progressive Web App personnelle en français, avec interface Dark Premium.
+PWA mobile-first, installable sur Android et utilisable hors connexion après une première ouverture en ligne réussie.
 
-## Fonctionnalités de cette première version
-- Tableau de bord et résumé des finances
-- Gestion locale des tâches
-- Revenus et dépenses en Ariary
-- Calendrier et événements
-- Objectifs avec progression
-- Liste de courses
-- Journal personnel
-- Statistiques calculées depuis les données saisies
-- Assistant local à règles simples
-- Export et import de sauvegarde JSON
-- Manifest PWA et service worker pour cache hors ligne
+## Fonctions
+- Tableau de bord avec progression quotidienne et niveau XP.
+- Tâches avec date, catégorie, priorité et validation.
+- Habitudes quotidiennes.
+- Objectifs et progression.
+- Revenus, dépenses et solde de suivi en Ariary.
+- Profil, pseudo, badges de démonstration.
+- Aperçu local de LIFE CIRCLE (les invitations et défis synchronisés demandent encore un backend).
+- Export et restauration JSON.
+- Service worker avec cache des ressources locales et page d'accueil hors connexion.
+- Manifest et icônes PNG pour l'installation Android.
 
-## Lancer en local
-Une PWA doit être servie depuis `localhost` ou un hébergement HTTPS (pas directement en ouvrant `index.html` en `file://`).
+## Publication GitHub Pages
+1. Décompresser l'archive.
+2. Envoyer **le contenu** du dossier `LIFE_OS_PWA` à la racine du dépôt GitHub (index.html doit être à la racine).
+3. Dans Settings → Pages : Deploy from a branch, `main`, `/ (root)`.
+4. Attendre le déploiement puis ouvrir le site avec Chrome en HTTPS.
+5. Laisser le site finir son premier chargement. Le service worker doit s'installer.
+6. Installer depuis le menu Chrome ou le bouton « Installer » lorsqu'il apparaît.
+7. Pour vérifier le hors connexion, ouvrir l'application une fois, puis activer le mode avion et relancer LIFE OS.
 
-Avec Python :
-```bash
-python -m http.server 8080
-```
-Puis ouvrir `http://localhost:8080`.
+## Important
+Le premier chargement doit être effectué avec Internet. Après cela, les fichiers de l'application sont mis en cache et l'interface ainsi que les données locales restent accessibles hors connexion. Les données sont conservées dans le stockage du navigateur sur cet appareil ; exporter régulièrement une sauvegarde JSON. Ne pas effacer les données du site si tu veux les garder.
 
-## Installer sur Android
-1. Déployer le dossier sur un hébergement HTTPS (par exemple GitHub Pages).
-2. Ouvrir l'adresse dans Chrome Android.
-3. Menu ⋮ > Installer l'application (ou Ajouter à l'écran d'accueil).
-4. Lancer LIFE OS depuis l'icône installée.
-
-## Limites connues
-- Les données sont stockées dans le navigateur via localStorage : elles restent sur cet appareil et ce profil de navigateur. Exporter régulièrement une sauvegarde JSON.
-- Les notifications ne sont pas encore des rappels planifiés persistants. Cette version demande l'autorisation du navigateur, mais les rappels en arrière-plan seront ajoutés dans une prochaine phase.
-- L'assistant est local et basé sur des règles, pas une IA générative.
-- Le cache hors ligne prend effet après la première visite réussie en ligne sur l'hébergement HTTPS.
+LIFE CIRCLE n'est pas encore connecté à un serveur : création de comptes e-mail, pseudo unique en ligne, invitations, synchronisation entre amis, défis coopératifs/compétitifs et confidentialité partagée seront ajoutés avec un backend sécurisé.

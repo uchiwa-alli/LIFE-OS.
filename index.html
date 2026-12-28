@@ -1,33 +1,45 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101014"><meta name="description" content="LIFE OS — ton espace personnel pour organiser ta vie.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="stylesheet" href="styles.css"><title>LIFE OS</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a10">
+  <meta name="description" content="LIFE OS — organise ta vie, progresse à ton rythme.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>LIFE OS</title>
 </head>
 <body>
-<div class="app-shell">
-<aside class="sidebar">
-  <a class="brand" href="#home"><span class="brand-mark">L</span><span><b>LIFE OS</b><small>YOUR LIFE, UNDER CONTROL.</small></span></a>
-  <div class="side-label">ESPACE PERSONNEL</div>
-  <nav id="sideNav" class="side-nav">
-    <button class="nav-item active" data-page="home"><i>⌂</i>Vue d'ensemble</button>
-    <button class="nav-item" data-page="tasks"><i>☑</i>Tâches</button>
-    <button class="nav-item" data-page="planning"><i>▦</i>Planning</button>
-    <button class="nav-item" data-page="finance"><i>◈</i>Finances</button>
-    <button class="nav-item" data-page="goals"><i>◎</i>Objectifs</button>
-    <button class="nav-item" data-page="home-life"><i>⌂</i>Maison & courses</button>
-    <button class="nav-item" data-page="journal"><i>▤</i>Journal</button>
-    <button class="nav-item" data-page="stats"><i>▥</i>Statistiques</button>
-    <button class="nav-item" data-page="assistant"><i>✧</i>Assistant</button>
-  </nav>
-  <div class="sidebar-bottom"><div class="offline-pill"><span></span> Données enregistrées sur cet appareil</div><button class="nav-item" data-page="settings"><i>⚙</i>Paramètres</button></div>
-</aside>
-<main class="main">
-  <header class="topbar"><div class="mobile-brand"><span class="brand-mark">L</span><b>LIFE OS</b></div><div class="top-actions"><span id="todayLabel" class="today-label"></span><button class="icon-btn" id="notifyBtn" title="Activer les notifications">♧</button><button class="avatar" id="profileBtn">A</button></div></header>
-  <section id="pageContent" class="page-content"></section>
-  <nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home"><i>⌂</i><small>Accueil</small></button><button data-page="tasks"><i>☑</i><small>Tâches</small></button><button data-page="planning"><i>▦</i><small>Planning</small></button><button data-page="finance"><i>◈</i><small>Budget</small></button><button data-page="more"><i>•••</i><small>Plus</small></button></nav>
-</main>
-</div>
-<div id="modalRoot"></div><div id="toast" class="toast"></div>
-<script src="app.js"></script>
-</body></html>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="LIFE OS accueil"><span class="brand-mark">L</span><span><b>LIFE OS</b><small>YOUR LIFE. YOUR LEVEL.</small></span></a>
+      <div class="side-label">ESPACE PERSONNEL</div>
+      <nav class="side-nav" aria-label="Navigation principale">
+        <button data-page="home" class="nav-item active"><span>⌂</span>Vue d'ensemble</button>
+        <button data-page="tasks" class="nav-item"><span>☷</span>Mes tâches</button>
+        <button data-page="habits" class="nav-item"><span>◉</span>Habitudes</button>
+        <button data-page="goals" class="nav-item"><span>◇</span>Objectifs</button>
+        <button data-page="finance" class="nav-item"><span>◈</span>Finances</button>
+        <button data-page="circle" class="nav-item"><span>♧</span>Life Circle</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="mini-profile"><div class="avatar">A</div><div><b id="sideName">Alli</b><small id="sideLevel">Niveau 1 · Beginner</small></div></div><button id="export" class="text-button">↗ Exporter mes données</button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div><span class="crumb">LIFE OS</span><span class="crumb-sep">/</span><span id="crumb">Vue d'ensemble</span></div><div class="top-actions"><span id="network" class="network"><i></i> En ligne</span><button id="install" class="install-button" hidden>＋ Installer</button><button class="top-avatar" data-page="profile" aria-label="Mon profil">A</button></div></header>
+      <section id="app" class="content"></section>
+      <nav class="mobile-nav" aria-label="Navigation mobile">
+        <button data-page="home" class="active"><span>⌂</span><small>Accueil</small></button>
+        <button data-page="tasks"><span>☷</span><small>Tâches</small></button>
+        <button data-page="habits"><span>◉</span><small>Habitudes</small></button>
+        <button data-page="circle"><span>♧</span><small>Circle</small></button>
+        <button data-page="more"><span>•••</span><small>Plus</small></button>
+      </nav>
+    </main>
+  </div>
+  <dialog id="dlg"><form id="modalForm"><div class="modal-head"><div><span class="eyebrow">LIFE OS</span><h2 id="mt">Ajouter</h2></div><button type="button" class="close-button" id="closeModal" aria-label="Fermer">×</button></div><div id="mb"></div><div class="modal-actions"><button type="button" class="button ghost" id="cancelModal">Annuler</button><button class="button primary" type="submit">Enregistrer</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
